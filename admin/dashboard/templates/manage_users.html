@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users</title>
+</head>
+<body>
+
+<h2>User Management</h2>
+
+{% for user in users %}
+    <p>
+        {{ user.username }}
+        <a href="/delete-user/{{ user.id }}/">Delete</a>
+    </p>
+{% endfor %}
+
+<a href="/dashboard/">Back</a>
+
+<script>
+window.onload = function() {
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule Meeting</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+}
+
+/* MAIN WRAPPER */
+.wrapper{
+  width:100%;
+  max-width:1000px;
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr;
+  gap:20px;
+}
+
+/* CARD */
+.card{
+  background:#ffffff;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.header i{
+  font-size:40px;
+  color:#2563eb;
+}
+
+.header h2{
+  font-size:24px;
+  color:#0f172a;
+  margin-top:5px;
+}
+
+.subtext{
+  font-size:13px;
+  color:#64748b;
+  margin-top:5px;
+}
+
+/* COMPLAINT BOX */
+.complaint{
+  background:#f1f5f9;
+  padding:12px;
+  border-radius:10px;
+  font-size:13px;
+  color:#334155;
+  margin-bottom:15px;
+  border-left:4px solid #2563eb;
+}
+
+/* FORM */
+.form-group{
+  margin-bottom:15px;
+  position:relative;
+}
+
+label{
+  font-size:13px;
+  color:#334155;
+  font-weight:500;
+}
+
+input{
+  width:100%;
+  padding:12px 12px 12px 38px;
+  margin-top:6px;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+  transition:0.3s;
+}
+
+input:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,0.2);
+  outline:none;
+}
+
+.form-group i{
+  position:absolute;
+  top:38px;
+  left:12px;
+  color:#64748b;
+}
+
+/* BUTTON */
+.btn{
+  width:100%;
+  padding:12px;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  border:none;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 20px rgba(37,99,235,0.3);
+}
+
+/* BACK LINK */
+.back{
+  display:block;
+  text-align:center;
+  margin-top:12px;
+  color:#64748b;
+  text-decoration:none;
+  font-size:13px;
+}
+
+/* ALERT */
+.alert{
+  padding:10px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.success{background:#dcfce7;color:#166534}
+.error{background:#fee2e2;color:#991b1b}
+
+/* SIDE PANEL */
+.side{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.infoBox{
+  background:linear-gradient(135deg,#2563eb,#60a5fa);
+  color:white;
+  padding:20px;
+  border-radius:18px;
+}
+
+.infoBox h3{
+  margin-bottom:10px;
+}
+
+.infoBox p{
+  font-size:13px;
+  opacity:0.9;
+}
+
+/* SCHEDULE PREVIEW */
+.preview{
+  background:#ffffff;
+  padding:15px;
+  border-radius:18px;
+}
+
+.preview h4{
+  margin-bottom:10px;
+  color:#0f172a;
+}
+
+.item{
+  background:#f8fafc;
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
+  margin-bottom:8px;
+  border-left:3px solid #2563eb;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .wrapper{
+    grid-template-columns:1fr;
+  }
+}
+.dark-mode {
+    background: #020617;
+    color: #e2e8f0;
+}
+
+.dark-mode .card,
+.dark-mode .login-container,
+.dark-mode .filter-box {
+    background: #0f172a;
+}
+
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select,
+.dark-mode button {
+    background: #020617;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- MAIN CARD -->
+  <div class="card">
+
+    <div class="header">
+      <i class="fa-solid fa-calendar-check"></i>
+      <h2>Schedule Meeting</h2>
+      <div class="subtext">Set appointment for complaint hearing</div>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="complaint">
+      <strong>Complaint:</strong> {{ post.title }}
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>Date</label>
+        <i class="fa-solid fa-calendar-day"></i>
+        <input type="date" id="date" name="date" required>
+      </div>
+
+      <div class="form-group">
+        <label>Time</label>
+        <i class="fa-solid fa-clock"></i>
+        <input type="time" id="time" name="time" required>
+      </div>
+
+      <button type="submit" class="btn">
+        <i class="fa-solid fa-paper-plane"></i> Save Schedule
+      </button>
+    </form>
+
+    <a href="/dashboard/" class="back">← Back to Dashboard</a>
+
+  </div>
+
+  <!-- SIDE PANEL -->
+  <div class="side">
+
+    <div class="infoBox">
+      <h3><i class="fa-solid fa-circle-info"></i> Reminder</h3>
+      <p>
+        Make sure the complainant and respondent are both notified before scheduling.
+        Avoid overlapping appointments.
+      </p>
+    </div>
+
+    <div class="preview">
+      <h4><i class="fa-solid fa-list"></i> Upcoming Meetings</h4>
+
+      <div class="item">📅 April 3 - 10:00 AM</div>
+      <div class="item">📅 April 5 - 2:30 PM</div>
+      <div class="item">📅 April 6 - 9:00 AM</div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// Prevent past date
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('date').setAttribute('min', today);
+
+// Prevent past time if today selected
+const dateInput = document.getElementById('date');
+const timeInput = document.getElementById('time');
+
+dateInput.addEventListener('change', () => {
+  const selected = dateInput.value;
+  const now = new Date();
+  const todayStr = now.toISOString().split('T')[0];
+
+  if (selected === todayStr) {
+    const hours = String(now.getHours()).padStart(2,'0');
+    const mins = String(now.getMinutes()).padStart(2,'0');
+    timeInput.min = `${hours}:${mins}`;
+  } else {
+    timeInput.min = "00:00";
+  }
+});
+
+window.onload = function() {
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+}
+</script>
+
+</body>
+</html>
