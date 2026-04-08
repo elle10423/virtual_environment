@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --bg-body: linear-gradient(135deg, #e0f2f1 0%, #f0fdf4 50%, #fef7ed 100%);
+    --bg-card: #ffffff;
+    --text-main: #1a1a2e;
+    --text-muted: #64748b;
+    --primary: #0d9488;
+    --primary-light: #14b8a6;
+    --secondary: #f97316;
+    --accent: #fb7185;
+    --shadow: 0 8px 32px rgba(13, 148, 136, 0.12);
+    --shadow-hover: 0 12px 40px rgba(13, 148, 136, 0.2);
+    --border-radius: 20px;
+    --glass: rgba(255, 255, 255, 0.7);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-body);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* DECORATIVE ELEMENTS */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(13, 148, 136, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar h2 {
+    margin: 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar h2::before {
+    content: '📋';
+    font-size: 1.4rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.nav-links a {
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #f0fdfa, #fff);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(13, 148, 136, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-links a:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13, 148, 136, 0.3);
+}
+
+.nav-links button {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(13, 148, 136, 0.15);
+    background: linear-gradient(135deg, #fef3c7, #fff);
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.nav-links button:hover {
+    transform: translateY(-2px) rotate(15deg);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.3);
+}
+
+/* CONTAINER */
+.container {
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* FILTER */
+.filter-box {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 25px 30px;
+    border-radius: var(--border-radius);
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+}
+
+.filter-box form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-box select {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 2px solid #e0f2f1;
+    background: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.filter-box select:hover {
+    border-color: var(--primary-light);
+}
+
+.filter-box select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.filter-box button {
+    padding: 12px 28px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(13, 148, 136, 0.35);
+}
+
+/* CARD */
+.card {
+    background: var(--bg-card);
+    padding: 28px;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(13, 148, 136, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.card > p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* STATUS BADGES */
+.badge-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.status, .priority {
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+}
+
+.Pending { 
+    background: linear-gradient(135deg, #fef3c7, #fde68a); 
+    color: #92400e;
+}
+.Ongoing { 
+    background: linear-gradient(135deg, #e0f2fe, #bae6fd); 
+    color: #0369a1;
+}
+.Resolved { 
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0); 
+    color: #047857;
+}
+
+/* PRIORITY */
+.priority::before {
+    content: '⚡';
+    font-size: 10px;
+}
+
+.Urgent { 
+    background: linear-gradient(135deg, #ef4444, #dc2626); 
+    color: white;
+    animation: pulse 2s infinite;
+}
+.High { 
+    background: linear-gradient(135deg, #fb923c, #f97316); 
+    color: white;
+}
+.Medium { 
+    background: linear-gradient(135deg, #fcd34d, #fbbf24); 
+    color: #78350f;
+}
+.Low { 
+    background: linear-gradient(135deg, #4ade80, #22c55e); 
+    color: white;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+/* IMAGE */
+.evidence-img {
+    width: 280px;
+    border-radius: 14px;
+    margin: 15px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.evidence-img:hover {
+    transform: scale(1.02);
+}
+
+/* DATE */
+.date-text {
+    color: var(--text-muted);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.date-text::before {
+    content: '📅';
+}
+
+/* UPDATE FORM */
+.card form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 20px 0;
+    padding: 18px;
+    background: linear-gradient(135deg, #f0fdfa, #fef7ed);
+    border-radius: 14px;
+    border: 1px dashed rgba(13, 148, 136, 0.3);
+}
+
+.card form select {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 2px solid #e0f2f1;
+    background: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card form select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.card form button {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--secondary), #ea580c);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
+}
+
+/* MEETING */
+.meeting-info {
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.meeting-info::before {
+    content: '🗓️';
+}
+
+/* ACTIONS */
+.card-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.card-actions a {
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-actions a:first-child {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    color: #1d4ed8;
+}
+
+.card-actions a:last-child {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #dc2626;
+}
+
+.card-actions a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state::before {
+    content: '📭';
+    font-size: 60px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* DARK MODE */
+.dark-mode {
+    --bg-body: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1a1a2e 100%);
+    --bg-card: #1e293b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --glass: rgba(30, 41, 59, 0.8);
+}
+
+.dark-mode .navbar {
+    background: rgba(15, 23, 42, 0.9);
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .nav-links a {
+    background: rgba(255, 255, 255, 0.05);
+    color: #5eead4;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .nav-links a:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.dark-mode .filter-box {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .filter-box select,
+.dark-mode .card form select {
+    background: #334155;
+    border-color: #475569;
+    color: var(--text-main);
+}
+
+.dark-mode .card {
+    background: var(--bg-card);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .card form {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .meeting-info {
+    background: #334155;
+}
+
+.dark-mode .card-actions a:first-child {
+    background: rgba(59, 130, 246, 0.2);
+}
+
+.dark-mode .card-actions a:last-child {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .container {
+        padding: 20px;
+    }
+    
+    .filter-box form {
+        flex-direction: column;
+    }
+    
+    .filter-box select {
+        width: 100%;
+    }
+    
+    .card form {
+        flex-direction: column;
+    }
+    
+    .card form select,
+    .card form button {
+        width: 100%;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Dashboard</h2>
+
+    <div class="nav-links">
+        <a href="/logout/" onclick="return confirmLogout(event)"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        <a href="/add/"><i class="fas fa-plus"></i> Add Complaint</a>
+        <a href="/users/"><i class="fas fa-users"></i> Users</a>
+        <a href="/meetings/"><i class="fas fa-calendar-alt"></i> Meetings</a>
+        <button onclick="toggleDarkMode()">🌙</button>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- FILTER -->
+<div class="filter-box">
+<form method="GET">
+
+    <select name="status">
+        <option value="">📊 All Status</option>
+        <option value="Pending" {% if request.GET.status == "Pending" %}selected{% endif %}>⏳ Pending</option>
+        <option value="Ongoing" {% if request.GET.status == "Ongoing" %}selected{% endif %}>🔄 Ongoing</option>
+        <option value="Resolved" {% if request.GET.status == "Resolved" %}selected{% endif %}>✅ Resolved</option>
+    </select>
+
+    <select name="priority">
+        <option value="">🎯 All Priority</option>
+        <option value="Urgent" {% if request.GET.priority == "Urgent" %}selected{% endif %}>🔴 Urgent</option>
+        <option value="High" {% if request.GET.priority == "High" %}selected{% endif %}>🟠 High</option>
+        <option value="Medium" {% if request.GET.priority == "Medium" %}selected{% endif %}>🟡 Medium</option>
+        <option value="Low" {% if request.GET.priority == "Low" %}selected{% endif %}>🟢 Low</option>
+    </select>
+
+    <select name="sort">
+        <option value="">📅 Sort By</option>
+        <option value="newest">🆕 Newest First</option>
+        <option value="oldest">📜 Oldest First</option>
+    </select>
+
+    <button type="submit"><i class="fas fa-filter"></i> Apply Filters</button>
+
+</form>
+</div>
+
+<!-- POSTS -->
+{% for post in posts %}
+<div class="card">
+
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.content }}</p>
+
+    {% if post.image %}
+    <img src="{{ post.image.url }}" class="evidence-img" alt="Evidence">
+    {% endif %}
+
+    <!-- BADGES -->
+    <div class="badge-row">
+        <span class="status {{ post.status }}">{{ post.status }}</span>
+        <span class="priority {{ post.priority }}">{{ post.priority }}</span>
+    </div>
+
+    <p class="date-text">{{ post.created_at }}</p>
+
+    <!-- UPDATE -->
+    <form method="POST" action="/update-status/{{ post.id }}/">
+        {% csrf_token %}
+
+        <select name="status">
+            <option value="Pending">⏳ Pending</option>
+            <option value="Ongoing">🔄 Ongoing</option>
+            <option value="Resolved">✅ Resolved</option>
+        </select>
+
+        <select name="priority">
+            <option value="Urgent">🔴 Urgent</option>
+            <option value="High">🟠 High</option>
+            <option value="Medium">🟡 Medium</option>
+            <option value="Low">🟢 Low</option>
+        </select>
+
+        <button type="submit"><i class="fas fa-save"></i> Update</button>
+    </form>
+
+    <!-- MEETING -->
+    <div class="meeting-info">
+        {% if post.meeting_date %}
+            Meeting: {{ post.meeting_date }} at {{ post.meeting_time }}
+        {% else %}
+            No meeting scheduled
+        {% endif %}
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="card-actions">
+        <a href="/schedule/{{ post.id }}/"><i class="fas fa-calendar-plus"></i> Schedule Meeting</a>
+        <a href="/delete/{{ post.id }}/"><i class="fas fa-trash-alt"></i> Delete</a>
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+}
+
+window.onload = function() {
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+}
+
+function confirmLogout(event) {
+    event.preventDefault();
+    if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "/logout/";
+    }
+}
+</script>
+
+</body>
+</html>
