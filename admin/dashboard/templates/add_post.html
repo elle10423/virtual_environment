@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Report</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-body: linear-gradient(135deg, #e0f2f1 0%, #f0fdf4 50%, #fef7ed 100%);
+    --text-main: #1a1a2e;
+    --text-muted: #64748b;
+    --primary: #0d9488;
+    --primary-light: #14b8a6;
+    --secondary: #f97316;
+    --glass: rgba(255, 255, 255, 0.85);
+    --shadow: 0 20px 60px rgba(13, 148, 136, 0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-body);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(13,148,136,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%; left: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* PAGE OVERLAY */
+.page-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(13, 148, 136, 0.12);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* MODAL BOX */
+.modal-content {
+    background: var(--glass);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 32px 28px;
+    border-radius: 24px;
+    width: 440px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    position: relative;
+    animation: popIn 0.3s cubic-bezier(.22,.68,0,1.2);
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), #fb7185);
+    border-radius: 24px 24px 0 0;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.93) translateY(14px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* MODAL HEADER */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-header h2 i {
+    -webkit-text-fill-color: var(--primary);
+}
+
+.close {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #dc2626;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.close:hover {
+    transform: rotate(90deg);
+    background: #dc2626;
+    color: white;
+}
+
+/* STEP INDICATOR */
+.steps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.step-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #e0f2f1;
+    border: 2px solid #a7f3d0;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.step-dot.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.3);
+}
+
+.step-dot.done {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+.step-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #a7f3d0, #fed7aa);
+    border-radius: 2px;
+}
+
+.step-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+/* SCREENS */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* TYPE SELECTION CARDS */
+.choose-title {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.type-card {
+    background: #fff;
+    border: 2px solid #e0f2f1;
+    border-radius: 16px;
+    padding: 22px 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.type-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.type-card.complaint::after { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+.type-card.accident::after  { background: linear-gradient(90deg, #f97316, #fb923c); }
+
+.type-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(13, 148, 136, 0.15);
+}
+
+.type-card.complaint:hover { border-color: var(--primary); }
+.type-card.accident:hover  { border-color: var(--secondary); }
+.type-card:hover::after    { opacity: 1; }
+
+.type-card .icon {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 22px;
+}
+
+.type-card.complaint .icon {
+    background: linear-gradient(135deg, #e0f2f1, #ccfbf1);
+    color: var(--primary);
+}
+
+.type-card.accident .icon {
+    background: linear-gradient(135deg, #fef3c7, #fed7aa);
+    color: var(--secondary);
+}
+
+.type-card .type-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.type-card .type-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* FORM BADGE */
+.form-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.form-badge.complaint {
+    background: linear-gradient(135deg, #e0f2f1, #ccfbf1);
+    color: #0f6e56;
+}
+
+.form-badge.accident {
+    background: linear-gradient(135deg, #fef3c7, #fed7aa);
+    color: #92400e;
+}
+
+/* FORM FIELDS */
+.form-group {
+    margin-bottom: 14px;
+    position: relative;
+}
+
+.form-group label {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group i.field-icon {
+    position: absolute;
+    bottom: 11px; left: 12px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 11px 11px 11px 36px;
+    border-radius: 12px;
+    border: 2px solid #e0f2f1;
+    background: #fff;
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.form-group textarea {
+    resize: none;
+    height: 90px;
+    padding-top: 10px;
+}
+
+.form-group select {
+    appearance: none;
+    cursor: pointer;
+}
+
+/* FILE INPUT */
+.file-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px dashed #a7f3d0;
+    background: linear-gradient(135deg, #f0fdfa, #fff);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.file-label i { font-size: 18px; color: var(--primary); }
+
+.file-label:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: linear-gradient(135deg, #e0f2f1, #f0fdfa);
+}
+
+#file-name {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+input[type="file"] { display: none; }
+
+/* BUTTONS */
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-back {
+    padding: 11px 18px;
+    background: #fff;
+    border: 2px solid #e0f2f1;
+    color: var(--text-muted);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    border-color: #94a3b8;
+    color: var(--text-main);
+}
+
+.btn-submit {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    color: #fff;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-submit.complaint {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    box-shadow: 0 6px 20px rgba(13, 148, 136, 0.3);
+}
+
+.btn-submit.accident {
+    background: linear-gradient(135deg, var(--secondary), #fb923c);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.3);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(13, 148, 136, 0.4);
+}
+
+.btn-submit.accident:hover {
+    box-shadow: 0 10px 28px rgba(249, 115, 22, 0.4);
+}
+
+/* ALERTS */
+.alert {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.success {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #047857;
+    border: 1px solid #6ee7b7;
+}
+
+.error-alert {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+}
+
+/* DARK MODE */
+.dark-mode {
+    --bg-body: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1a1a2e 100%);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --glass: rgba(30, 41, 59, 0.95);
+}
+
+.dark-mode .modal-content {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .type-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.dark-mode .type-card .type-name { color: #f1f5f9; }
+.dark-mode .type-card.complaint:hover { border-color: var(--primary); }
+.dark-mode .type-card.accident:hover  { border-color: var(--secondary); }
+
+.dark-mode .form-group input,
+.dark-mode .form-group textarea,
+.dark-mode .form-group select {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+.dark-mode .form-group select option { background: #0f172a; }
+
+.dark-mode .file-label {
+    background: #0f172a;
+    border-color: #334155;
+    color: #94a3b8;
+}
+
+.dark-mode .btn-back {
+    background: #1e293b;
+    border-color: #334155;
+    color: #94a3b8;
+}
+
+.dark-mode .form-badge.complaint {
+    background: rgba(13, 148, 136, 0.2);
+    color: #5eead4;
+}
+
+.dark-mode .form-badge.accident {
+    background: rgba(249, 115, 22, 0.2);
+    color: #fdba74;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .modal-content { padding: 24px 18px; }
+    .type-grid { grid-template-columns: 1fr; }
+    .step-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- FULL PAGE OVERLAY — always visible, no button needed -->
+<div class="page-overlay">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h2 id="modal-title">
+        <i class="fa-solid fa-file-pen"></i> New Report
+      </h2>
+      <!-- Close goes back to dashboard -->
+      <a href="/dashboard/" class="close" title="Back to dashboard">✕</a>
+    </div>
+
+    <!-- STEP INDICATOR -->
+    <div class="steps">
+      <div class="step-dot active" id="dot1"></div>
+      <div class="step-line"></div>
+      <div class="step-dot" id="dot2"></div>
+      <span class="step-label" id="step-label">Step 1 of 2 — Choose report type</span>
+    </div>
+
+    <!-- DJANGO MESSAGES -->
+    {% if messages %}
+      <span id="has-messages" style="display:none"></span>
+      {% for message in messages %}
+        <div class="alert {% if message.tags == 'success' %}success{% else %}error-alert{% endif %}">
+          <i class="fa-solid {% if message.tags == 'success' %}fa-circle-check{% else %}fa-circle-exclamation{% endif %}"></i>
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- SCREEN 1: CHOOSE TYPE -->
+    <div class="screen active" id="screen-choose">
+      <p class="choose-title">What type of report would you like to file?</p>
+      <div class="type-grid">
+
+        <div class="type-card complaint" onclick="selectType('complaint')">
+          <div class="icon"><i class="fa-solid fa-file-circle-exclamation"></i></div>
+          <div class="type-name">Complaint</div>
+          <div class="type-desc">Noise, disputes, violations &amp; more</div>
+        </div>
+
+        <div class="type-card accident" onclick="selectType('accident')">
+          <div class="icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="type-name">Accident Report</div>
+          <div class="type-desc">Injuries, road incidents &amp; emergencies</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCREEN 2: FORM -->
+    <div class="screen" id="screen-form">
+
+      <div class="form-badge complaint" id="form-badge">
+        <i class="fa-solid fa-file-circle-exclamation"></i>
+        <span id="badge-label">Complaint</span>
+      </div>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="report_type" id="report_type_input" value="">
+
+        <div class="form-group">
+          <label>Title</label>
+          <i class="field-icon fa-solid fa-heading"></i>
+          <input type="text" name="title" placeholder="Brief title of your report" required>
+        </div>
+
+        <!-- Complaint only -->
+        <div class="form-group" id="field-category">
+          <label>Category</label>
+          <i class="field-icon fa-solid fa-tag"></i>
+          <select name="category">
+            <option value="">— Select category —</option>
+            <option value="noise">Noise Complaint</option>
+            <option value="dispute">Neighbor Dispute</option>
+            <option value="violation">Ordinance Violation</option>
+            <option value="vandalism">Vandalism</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <!-- Accident only -->
+        <div class="form-group" id="field-incident" style="display:none">
+          <label>Incident Type</label>
+          <i class="field-icon fa-solid fa-car-burst"></i>
+          <select name="incident_type">
+            <option value="">— Select incident type —</option>
+            <option value="road">Road Accident</option>
+            <option value="fire">Fire Incident</option>
+            <option value="medical">Medical Emergency</option>
+            <option value="flood">Flood / Calamity</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="field-location" style="display:none">
+          <label>Exact Location</label>
+          <i class="field-icon fa-solid fa-location-dot"></i>
+          <input type="text" name="location" placeholder="Street, purok, or landmark">
+        </div>
+
+        <div class="form-group">
+          <label>Details</label>
+          <i class="field-icon fa-solid fa-align-left" style="top:32px; bottom:auto"></i>
+          <textarea name="content" placeholder="Describe what happened in detail..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Evidence / Photo (optional)</label>
+          <label class="file-label" for="evidence-upload">
+            <i class="fa-solid fa-image"></i>
+            <span>Click to attach a photo or file</span>
+          </label>
+          <input type="file" id="evidence-upload" name="image" accept="image/*,.pdf"
+                 onchange="updateFileName(this)">
+          <div id="file-name"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-back" onclick="goBack()">
+            <i class="fa-solid fa-arrow-left"></i> Back
+          </button>
+          <button type="submit" class="btn-submit complaint" id="submit-btn">
+            <i class="fa-solid fa-paper-plane"></i> Submit Report
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function selectType(type) {
+    const isAccident = type === 'accident';
+
+    document.getElementById('report_type_input').value = type;
+
+    const badge = document.getElementById('form-badge');
+    badge.className = 'form-badge ' + type;
+    document.getElementById('badge-label').textContent = isAccident ? 'Accident Report' : 'Complaint';
+    badge.querySelector('i').className = 'fa-solid ' + (isAccident ? 'fa-triangle-exclamation' : 'fa-file-circle-exclamation');
+
+    document.getElementById('field-category').style.display = isAccident ? 'none' : 'block';
+    document.getElementById('field-incident').style.display = isAccident ? 'block' : 'none';
+    document.getElementById('field-location').style.display  = isAccident ? 'block' : 'none';
+
+    document.getElementById('submit-btn').className = 'btn-submit ' + type;
+
+    document.getElementById('modal-title').innerHTML = isAccident
+        ? '<i class="fa-solid fa-triangle-exclamation"></i> Accident Report'
+        : '<i class="fa-solid fa-file-circle-exclamation"></i> Complaint';
+
+    document.getElementById('step-label').textContent = 'Step 2 of 2 — Fill in details';
+    document.getElementById('dot1').className = 'step-dot done';
+    document.getElementById('dot2').className = 'step-dot active';
+
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-form').classList.add('active');
+}
+
+function goBack() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-choose').classList.add('active');
+
+    document.getElementById('dot1').className = 'step-dot active';
+    document.getElementById('dot2').className = 'step-dot';
+    document.getElementById('step-label').textContent = 'Step 1 of 2 — Choose report type';
+    document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-file-pen"></i> New Report';
+}
+
+function updateFileName(input) {
+    document.getElementById('file-name').textContent =
+        input.files.length ? '📎 ' + input.files[0].name : '';
+}
+
+window.onload = function() {
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+    }
+    // If Django returned messages after a POST, jump straight to the form screen
+    if (document.getElementById('has-messages')) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('screen-form').classList.add('active');
+        document.getElementById('dot1').className = 'step-dot done';
+        document.getElementById('dot2').className = 'step-dot active';
+        document.getElementById('step-label').textContent = 'Step 2 of 2 — Fill in details';
+    }
+};
+</script>
+
+</body>
+</html>
